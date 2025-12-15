@@ -1,0 +1,38 @@
+{
+    "labels": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June"
+    ],
+    "datasets": [
+        {
+            "label": "2024 Sales",
+            "data": [
+                12000,
+                19000,
+                15000,
+                25000,
+                22000,
+                30000
+            ],
+            "backgroundColor": "rgba(59, 130, 246, 0.8)",
+            "borderColor": "rgba(59, 130, 246, 1)"
+        },
+        {
+            "label": "2023 Sales",
+            "data": [
+                8000,
+                12000,
+                11000,
+                18000,
+                16000,
+                21000
+            ],
+            "backgroundColor": "rgba(16, 185, 129, 0.8)",
+            "borderColor": "rgba(16, 185, 129, 1)"
+        }
+    ]
+}

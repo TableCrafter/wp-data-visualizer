@@ -1,0 +1,45 @@
+{
+    "labels": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+    ],
+    "datasets": [
+        {
+            "label": "Page Views",
+            "data": [
+                2400,
+                1800,
+                3200,
+                2800,
+                4100,
+                5200,
+                3900
+            ],
+            "backgroundColor": "rgba(139, 92, 246, 0.2)",
+            "borderColor": "rgba(139, 92, 246, 1)",
+            "fill": true,
+            "tension": 0.4
+        },
+        {
+            "label": "Unique Visitors",
+            "data": [
+                1200,
+                950,
+                1800,
+                1500,
+                2200,
+                2800,
+                2100
+            ],
+            "backgroundColor": "rgba(236, 72, 153, 0.2)",
+            "borderColor": "rgba(236, 72, 153, 1)",
+            "fill": true,
+            "tension": 0.4
+        }
+    ]
+}

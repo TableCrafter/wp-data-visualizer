@@ -1,0 +1,101 @@
+/**
+ * ChartCrafter Styles
+ * Clean styling for chart containers
+ * 
+ * @version 1.0.0
+ */
+
+/* ==========================================================================
+   CSS Variables
+   ========================================================================== */
+:root {
+    --chc-bg: #ffffff;
+    --chc-border: #e5e7eb;
+    --chc-text: #374151;
+    --chc-text-muted: #6b7280;
+    --chc-primary: #3b82f6;
+    --chc-error-bg: #fef2f2;
+    --chc-error-border: #fecaca;
+    --chc-error-text: #dc2626;
+    --chc-radius: 12px;
+}
+
+/* ==========================================================================
+   Container
+   ========================================================================== */
+.chartcrafter-container {
+    width: 100%;
+    max-width: 100%;
+    background: var(--chc-bg);
+    border-radius: var(--chc-radius);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Loading State
+   ========================================================================== */
+.chc-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--chc-text-muted);
+}
+
+.chc-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--chc-border);
+    border-top-color: var(--chc-primary);
+    border-radius: 50%;
+    animation: chc-spin 0.8s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes chc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Error State
+   ========================================================================== */
+.chc-error {
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--chc-error-bg);
+    border: 1px solid var(--chc-error-border);
+    border-radius: var(--chc-radius);
+    color: var(--chc-error-text);
+}
+
+/* ==========================================================================
+   Canvas Container
+   ========================================================================== */
+.chartcrafter-container canvas {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 600px) {
+    .chartcrafter-container {
+        padding: 12px;
+    }
+}
+
+/* ==========================================================================
+   Dark Mode Support
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --chc-bg: #1f2937;
+        --chc-border: #374151;
+        --chc-text: #f9fafb;
+        --chc-text-muted: #9ca3af;
+    }
+}
