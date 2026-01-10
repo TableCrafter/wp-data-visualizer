@@ -50,10 +50,10 @@ Whether you're visualizing sales trends, website analytics, or revenue breakdown
 == Usage ==
 
 **Basic Shortcode:**
-`[chartcrafter source="https://example.com/data.json"]`
+`[wp-data-visualizer source="https://example.com/data.json"]`
 
 **With Options:**
-`[chartcrafter source="https://example.com/data.json" type="line" height="500"]`
+`[wp-data-visualizer source="https://example.com/data.json" type="line" height="500"]`
 
 **Shortcode Attributes:**
 *   `source` (required) - URL of your JSON data
