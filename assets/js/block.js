@@ -76,7 +76,7 @@
                         }),
                         el('div', { className: 'chc-block-help', style: { marginTop: '20px', borderTop: '1px solid #eee', paddingTop: '15px' } },
                             el('p', null, 'Powered by ChartCrafter Engine'),
-                            el(ExternalLink, { href: 'https://github.com/TableCrafter/wp-visualizer' }, 'Documentation')
+                            el(ExternalLink, { href: 'https://github.com/TableCrafter/wp-data-visualizer' }, 'Documentation')
                         )
                     )
                 ),
