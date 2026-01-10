@@ -1,5 +1,5 @@
 === ChartCrafter – JSON to Beautiful Charts ===
-Contributors: fahdi
+Contributors: fahdm
 Tags: chart, graph, json, api, data visualization
 Requires at least: 5.0
 Tested up to: 6.9
@@ -67,7 +67,7 @@ Whether you're visualizing sales trends, website analytics, or revenue breakdown
 ChartCrafter supports multiple formats. The simplest is an object with `labels` (array of strings) and `data` (array of numbers). For multi-series charts, use a `datasets` array.
 
 = Does this include Chart.js? =
-Yes! ChartCrafter loads Chart.js automatically from a CDN. No additional setup required.
+Yes! ChartCrafter bundles a local copy of Chart.js for privacy, security, and performance. No additional setup or external requests required.
 
 = Can I customize colors? =
 ChartCrafter includes a beautiful default palette. For custom colors, include `backgroundColor` and `borderColor` in your JSON datasets.
