@@ -88,7 +88,7 @@ class ChartCrafter {
     this.container.innerHTML = '<div class="chc-loading"><div class="chc-spinner"></div><p>Loading chart...</p></div>';
 
     if (this.dataUrl) {
-      this.loadData();
+      this.loadData().catch(() => {}); // Error is handled inside loadData
     }
   }
 
@@ -186,9 +186,9 @@ class ChartCrafter {
     let datasets = [];
 
     // Option A: Complex datasets structure
-    const complexDatasets = this.getNestedValue(data, fields.datasets);
+    const complexDatasets = this.resolvePath(data, fields.datasets);
     if (complexDatasets && Array.isArray(complexDatasets)) {
-      labels = this.getNestedValue(data, fields.labels) || [];
+      labels = this.resolvePath(data, fields.labels) || [];
       datasets = complexDatasets.map((ds, i) => {
         return Object.assign({
           label: ds.label || 'Dataset ' + (i + 1),
@@ -200,8 +200,8 @@ class ChartCrafter {
       });
     } else {
       // Option B: Simple flat structure
-      labels = this.getNestedValue(data, fields.labels) || [];
-      const flatData = this.getNestedValue(data, fields.data) || [];
+      labels = this.resolvePath(data, fields.labels) || [];
+      const flatData = this.resolvePath(data, fields.data) || [];
       
       datasets = [{
         label: this.config.title || 'Data',
@@ -223,20 +223,34 @@ class ChartCrafter {
   }
 
   /**
-   * Get nested value from object.
+   * Resolve path with Dot-Notation and Wildcard support.
+   * Example: "data.items.*.price"
    */
-  getNestedValue(obj, path) {
-    if (!path) return null;
-    const keys = path.split('.');
-    let value = obj;
-    for (const key of keys) {
-      if (value && typeof value === 'object' && key in value) {
-        value = value[key];
+  resolvePath(obj, path) {
+    if (!path || !obj) return null;
+    
+    const parts = path.split('.');
+    let current = obj;
+
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+
+      if (part === '*') {
+        if (Array.isArray(current)) {
+          const remainingPath = parts.slice(i + 1).join('.');
+          if (!remainingPath) return current;
+          return current.map(item => this.resolvePath(item, remainingPath));
+        }
+        return null;
+      }
+
+      if (current && typeof current === 'object' && part in current) {
+        current = current[part];
       } else {
         return null;
       }
     }
-    return value;
+    return current;
   }
 
   /**
